@@ -1,0 +1,71 @@
+{
+  "name": "incident-management",
+  "version": "1.0.0",
+  "dependencies": {
+    "@cap-js/hana": "^2",
+    "@sap-ux/eslint-plugin-fiori-tools": "^10.6.5",
+    "@sap/cds": "^9.9.1",
+    "@sap/cds-mtxs": "^4.0.1",
+    "@sap/ux-ui5-tooling": "^1.27.0",
+    "@sap/xssec": "^4",
+    "@ui5/cli": "^4.0.57",
+    "eslint": "^10.6.0"
+  },
+  "devDependencies": {
+    "@cap-js/cds-test": "^1.0.1",
+    "@cap-js/sqlite": "^2.4",
+    "@sap/cds-dk": "^9.9.3",
+    "cds-plugin-ui5": "^0.17.4",
+    "jest": "^30.4.2"
+  },
+  "scripts": {
+    "test": "npx jest --silent test/test.js",
+    "start": "cds-serve",
+    "watch-incidentscw24": "cds watch --open ns.incidentscw24/index.html?sap-ui-xx-viewCache=false --livereload false"
+  },
+  "cds": {
+    "requires": {
+      "[development]": {
+        "auth": {
+          "kind": "mocked",
+          "users": {
+            "alice": {
+              "roles": [
+                "support"
+              ],
+              "tenant": "t1"
+            },
+            "bob": {
+              "roles": [
+                "support"
+              ]
+            },
+            "erin": {
+              "roles": [
+                "support"
+              ],
+              "tenant": "t2"
+            }
+          }
+        }
+      },
+      "[production]": {
+        "db": "hana",
+        "auth": "xsuaa",
+        "multitenancy": true
+      },
+      "destinations": false,
+      "html5-repo": true,
+      "workzone": false,
+      "[with-mtx]": {
+        "multitenancy": true
+      }
+    },
+    "profile": "with-mtx-sidecar"
+  },
+  "private": true,
+  
+  "sapux": [
+    "app/incidentscw24"
+  ]
+}
